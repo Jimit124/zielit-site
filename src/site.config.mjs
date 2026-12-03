@@ -5,7 +5,7 @@ export const site = {
   domain: 'zielit.com',
   url: 'https://zielit.com',
   email: 'info@zielit.com',
-  phone: '(508) 208-7270', // from intake form; leave empty to hide
+  phone: '', // no phone shown anywhere on the site (client request)
   city: 'Dallas',
   state: 'Texas',
   country: 'United States',

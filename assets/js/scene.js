@@ -256,7 +256,7 @@ function init() {
 
     if (isHome) {
       camY += (-scrollP * span - camY) * (reduce ? 1 : ease(0.004));
-      const target = window.scrollY < window.innerHeight * 0.55 ? 1 : 0.3;
+      const target = window.scrollY < window.innerHeight * 0.55 ? 1 : 0.22;
       fade += (target - fade) * ease(0.05);
     }
     camera.position.x = mouse.x * 0.7;

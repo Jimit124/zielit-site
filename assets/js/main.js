@@ -134,6 +134,30 @@
     (function loop() { fx += (tx - fx) * 0.15; fy += (ty - fy) * 0.15; float.style.left = fx + 'px'; float.style.top = fy + 'px'; requestAnimationFrame(loop); })();
   }
 
+  /* ---------- crossing ribbons: drift, speed up and lean with scroll velocity ---------- */
+  const ribbons = $$('[data-ribbon]').map((el) => ({ el, dir: +el.dataset.ribbon, x: -Math.random() * 300, skew: 0 }));
+  if (ribbons.length && !reduce) {
+    let lastY = window.scrollY, last = performance.now(), vel = 0;
+    const tick = (now) => {
+      const dt = Math.min((now - last) / 1000, 0.05); last = now;
+      const y = window.scrollY; const raw = dt > 0 ? (y - lastY) / dt : 0; lastY = y;
+      vel += (raw - vel) * 0.12; // smoothed px/s
+      const boost = 1 + Math.min(Math.abs(vel) / 220, 7);
+      const flip = vel < -30 ? -1 : 1;
+      for (const r of ribbons) {
+        const third = r.el.scrollWidth / 3;
+        r.x += r.dir * flip * 55 * boost * dt;
+        if (r.x <= -third) r.x += third;
+        if (r.x > 0) r.x -= third;
+        const targetSkew = Math.max(-10, Math.min(10, -vel / 120)) * r.dir;
+        r.skew += (targetSkew - r.skew) * 0.1;
+        r.el.style.transform = `translate3d(${r.x}px,0,0) skewX(${r.skew}deg)`;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
   /* ---------- FAQ: one open at a time ---------- */
   $$('[data-faq]').forEach((f) => {
     $$('details', f).forEach((d) => d.addEventListener('toggle', () => {
@@ -162,11 +186,6 @@
         opacity: 1, stagger: 0.1, ease: 'none',
         scrollTrigger: { trigger: p, start: 'top 80%', end: 'bottom 45%', scrub: true },
       });
-    });
-
-    // marquees respond to scroll velocity
-    $$('.big-marquee').forEach((m) => {
-      gsap.fromTo(m, { xPercent: 4 }, { xPercent: -4, ease: 'none', scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
     // horizontal process section (desktop)

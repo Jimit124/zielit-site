@@ -106,7 +106,7 @@ export function home() {
   <div class="scroll-cue" aria-hidden="true"><span></span></div>
 </section>
 
-${marquee(['Advertising', 'EDDM', 'Paid ads', 'Social', 'Email', 'Phone', 'WhatsApp', 'AI governance', 'Privacy'], 'big-marquee--a')}
+${marquee(['Advertising', 'EDDM', 'Paid ads', 'Social', 'Email', 'Phone', 'WhatsApp', 'AI governance', 'Privacy'], '', ['Get noticed', 'Keep trust', 'Reach further', 'Stay compliant', 'Get noticed', 'Keep trust'])}
 
 <section class="statement">
   <div class="wrap">
@@ -216,7 +216,7 @@ export function workPage() {
   </div>
 </section>
 
-${marquee(['Same idea', 'Every channel', 'Same idea', 'Every channel'], 'big-marquee--b')}
+${marquee(['Same idea', 'Every channel', 'Same idea', 'Every channel'], 'ribbons--alt')}
 ${cta(b, 'Want a campaign like this for your brand?', 'Tell us your offer and audience. We will map it across the right channels and send a fixed quote within two business days.')}`;
   return page({ b, title: 'Work', description: 'See how Zielit turns one idea into a campaign across EDDM, social, search, email, WhatsApp, SMS and billboards, with privacy checks built in.', body, active: 'work' });
 }

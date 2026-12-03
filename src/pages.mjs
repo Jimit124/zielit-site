@@ -28,10 +28,18 @@ export const faqList = (faqs) => `
     .join('')}
 </div>`;
 
-export const marquee = (words, cls = '') => `
-<div class="big-marquee ${cls}" aria-hidden="true">
-  <div class="marquee-track">${words.map((w, i) => `<span class="${i % 2 ? 'outline' : ''}">${w}</span><span class="star">✦</span>`).join('').repeat(2)}</div>
+// Two crossing ribbons that drift in opposite directions; JS speeds them up with scroll velocity.
+const EMOJI = { Advertising: '📣', EDDM: '📬', 'Paid ads': '🎯', Social: '💬', Email: '✉️', Phone: '📞', WhatsApp: '🟢', 'AI governance': '🤖', Privacy: '🔒', Reach: '📣', Respond: '💬', Convert: '🎯', Protect: '🛡️', 'Same idea': '💡', 'Every channel': '📡' };
+const ribbonItems = (words, withIcons) => words.map((w) => `<span class="r-item">${withIcons && EMOJI[w] ? `<i>${EMOJI[w]}</i>` : ''}<span>${w}</span></span><span class="r-spark">✦</span>`).join('');
+export const marquee = (words, cls = '', words2) => {
+  const a = ribbonItems(words, true);
+  const b = ribbonItems(words2 || [...words].reverse(), false);
+  return `
+<div class="ribbons ${cls}" aria-hidden="true">
+  <div class="ribbon ribbon--a"><div class="ribbon-track" data-ribbon="-1">${a.repeat(3)}</div></div>
+  <div class="ribbon ribbon--b"><div class="ribbon-track" data-ribbon="1">${b.repeat(3)}</div></div>
 </div>`;
+};
 
 /* ------------------------------------------------------------ SERVICES */
 export function servicesPage() {
@@ -52,7 +60,7 @@ export function servicesPage() {
   </div>
 </section>
 
-${marquee(['Reach', 'Respond', 'Convert', 'Protect'], 'big-marquee--b')}
+${marquee(['Reach', 'Respond', 'Convert', 'Protect'], 'ribbons--alt')}
 
 <section class="section">
   <div class="wrap">
@@ -134,7 +142,7 @@ export function servicePage(s) {
   </div>
 </section>
 
-${marquee([s.name, 'Zielit', s.name, 'Zielit'], 'big-marquee--svc')}
+${marquee([s.name, 'Zielit', s.name, 'Zielit'], 'ribbons--svc', ['Get noticed', 'Keep trust', 'Get noticed', 'Keep trust'])}
 
 <section class="section">
   <div class="wrap steps-wrap">
