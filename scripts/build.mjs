@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { services } from '../src/services.mjs';
 import { site } from '../src/site.config.mjs';
 import * as P from '../src/pages.mjs';
+import * as N from '../src/pages-new.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'dist');
@@ -16,7 +17,11 @@ mkdirSync(join(out, 'services'), { recursive: true });
 cpSync(join(root, 'assets'), join(out, 'assets'), { recursive: true });
 
 const pages = {
-  'index.html': P.home(),
+  'index.html': N.home(),
+  'work.html': N.workPage(),
+  'process.html': N.processPage(),
+  'about.html': N.aboutPage(),
+  'faq.html': N.faqPage(),
   'services.html': P.servicesPage(),
   'quote.html': P.quotePage(),
   'contact.html': P.contactPage(),

@@ -2,7 +2,7 @@ import { site, img } from './site.config.mjs';
 import { services, reach, govern } from './services.mjs';
 import { page, icon } from './layout.mjs';
 
-const cta = (b, title = 'Ready to be impossible to ignore?', text = 'Tell us what you want to grow. You will get a clear plan, a channel mix and a fixed quote within two business days.') => `
+export const cta = (b, title = 'Ready to be impossible to ignore?', text = 'Tell us what you want to grow. You will get a clear plan, a channel mix and a fixed quote within two business days.') => `
 <section class="cta-band">
   <div class="wrap cta-inner" data-reveal>
     <div class="cta-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -15,7 +15,7 @@ const cta = (b, title = 'Ready to be impossible to ignore?', text = 'Tell us wha
   </div>
 </section>`;
 
-const faqList = (faqs) => `
+export const faqList = (faqs) => `
 <div class="faq" data-faq>
   ${faqs
     .map(
@@ -28,218 +28,10 @@ const faqList = (faqs) => `
     .join('')}
 </div>`;
 
-const marquee = (words, cls = '') => `
+export const marquee = (words, cls = '') => `
 <div class="big-marquee ${cls}" aria-hidden="true">
   <div class="marquee-track">${words.map((w, i) => `<span class="${i % 2 ? 'outline' : ''}">${w}</span><span class="star">✦</span>`).join('').repeat(2)}</div>
 </div>`;
-
-/* ---------------------------------------------------------------- HOME */
-export function home() {
-  const b = '';
-  const tiles = reach
-    .map(
-      (s, i) => `
-    <a class="tile tile--${i} tilt" href="services/${s.slug}.html" style="--c:${s.color}" data-reveal>
-      <img src="${s.image.replace('w=1600', 'w=900')}" alt="" loading="lazy">
-      <span class="tile-shade"></span>
-      <span class="tile-body">
-        <span class="tile-tag">${s.name}</span>
-        <span class="tile-text">${s.short}</span>
-        <span class="tile-go">${icon.arrow}</span>
-      </span>
-    </a>`
-    )
-    .join('');
-
-  const body = `
-<canvas id="scene" class="scene scene--fixed" aria-hidden="true"></canvas>
-
-<section class="hero" data-shape="sphere">
-  <div class="wrap hero-inner">
-    <p class="hero-kicker" data-hero><span class="pulse-dot"></span>Marketing, advertising and privacy governance in ${site.city}</p>
-    <h1 class="hero-title" data-hero>
-      <span class="line">Get noticed in</span>
-      <span class="line">every <span class="rotator" data-rotator><span>mailbox.</span><span>feed.</span><span>inbox.</span><span>phone.</span><span>chat.</span><span>search.</span></span></span>
-      <span class="line line--soft">Keep every customer’s trust.</span>
-    </h1>
-    <p class="hero-sub" data-hero>Zielit plans and runs campaigns across advertising, direct mail, social, email, phone and WhatsApp, with privacy and AI governance built in from the first brief.</p>
-    <div class="btn-row" data-hero>
-      <a class="btn btn--primary btn--lg magnetic" href="quote.html">Get a free quote ${icon.arrow}</a>
-      <a class="btn btn--ghost btn--lg" href="services.html">Explore services</a>
-    </div>
-  </div>
-  <div class="hero-chips wrap" data-hero>
-    ${services.map((s) => `<a class="chip" href="services/${s.slug}.html" style="--c:${s.color}"><span class="dot"></span>${s.name}</a>`).join('')}
-  </div>
-  <div class="scroll-cue" aria-hidden="true"><span></span></div>
-</section>
-
-${marquee(['Advertising', 'EDDM', 'Paid ads', 'Social', 'Email', 'Phone', 'WhatsApp', 'AI governance', 'Privacy'], 'big-marquee--a')}
-
-<section class="statement" data-shape="knot">
-  <div class="wrap">
-    <p class="statement-text" data-words>Most agencies chase attention. Most compliance firms slow you down. Zielit does both jobs in one team, so your campaigns reach further and your customers’ data stays protected the whole way.</p>
-  </div>
-</section>
-
-<section class="section services-home" data-shape="orbit">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2 class="display-l">Seven channels.<br>One campaign.</h2>
-      <p>Pick one channel or let us run the full mix. Every channel shares the same message, the same data and the same report.</p>
-    </div>
-    <div class="bento">${tiles}</div>
-  </div>
-</section>
-
-<section class="section govern-band" data-shape="shield">
-  <div class="wrap govern-grid">
-    <div class="govern-copy" data-reveal>
-      <h2 class="display-l">Privacy is part of the pitch.</h2>
-      <p class="lede">Customers buy from brands they trust. We help you use data and AI responsibly, document it properly and say so with confidence.</p>
-      <ul class="ticks">
-        <li>${icon.check} Inventory every AI tool and data flow in your business</li>
-        <li>${icon.check} Assess privacy risk before a campaign or product launches</li>
-        <li>${icon.check} Align with NIST AI RMF, ISO/IEC 42001, GDPR and US state privacy laws</li>
-      </ul>
-    </div>
-    <div class="govern-cards">
-      ${govern
-        .map(
-          (s) => `
-      <a class="gcard tilt" href="services/${s.slug}.html" style="--c:${s.color}" data-reveal>
-        <img src="${s.image.replace('w=1600', 'w=900')}" alt="" loading="lazy">
-        <span class="gcard-body">
-          <strong>${s.name}</strong>
-          <span>${s.short}</span>
-          <em>Learn more ${icon.arrow}</em>
-        </span>
-      </a>`
-        )
-        .join('')}
-    </div>
-  </div>
-</section>
-
-<section class="work" id="work" data-shape="rings">
-  <div class="work-pin">
-    <div class="wrap work-head">
-      <h2 class="display-l">How a campaign comes to life</h2>
-      <p>Four steps from first call to first results. You always know what happens next.</p>
-    </div>
-    <div class="work-track" data-hscroll>
-      ${[
-        ['Discover', 'A free strategy call to learn your goals, customers, budget and what has worked before.', 'Week 1', img.strategy],
-        ['Plan', 'A channel mix, creative direction, timeline and fixed quote, plus a privacy check on the data we will use.', 'Week 1–2', img.analytics],
-        ['Launch', 'We produce the creative, build the campaigns and go live across every channel on the same day.', 'Week 3–6', img.team],
-        ['Grow', 'Weekly optimization and a plain-language monthly report that ties every dollar to results.', 'Ongoing', img.office],
-      ]
-        .map(
-          ([t, d, w, im], i) => `
-      <article class="step-card">
-        <div class="step-img"><img src="${im.replace('w=1600', 'w=900')}" alt="" loading="lazy"></div>
-        <div class="step-body">
-          <span class="step-num">${String(i + 1).padStart(2, '0')}</span>
-          <h3>${t}</h3>
-          <p>${d}</p>
-          <span class="step-time">${icon.clock} ${w}</span>
-        </div>
-      </article>`
-        )
-        .join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section showcase" data-shape="helix">
-  <div class="wrap">
-    <div class="section-head" data-reveal>
-      <h2 class="display-l">One idea, every touchpoint</h2>
-      <p>Here is how a single launch for a neighborhood café could look across channels. Same offer, same voice, built for each format.</p>
-    </div>
-    <div class="mocks">
-      <div class="mock mock--post tilt" data-reveal>
-        <div class="mock-label">EDDM postcard</div>
-        <div class="post-card">
-          <div class="post-art"><span>Fresh</span><span>start</span><span>Fridays</span></div>
-          <div class="post-copy"><strong>Your first latte is on us.</strong><small>Bring this card to Brew &amp; Bloom, 2 blocks from you.</small><b>CODE: HELLO-NEIGHBOR</b></div>
-        </div>
-      </div>
-      <div class="mock mock--social tilt" data-reveal>
-        <div class="mock-label">Instagram reel</div>
-        <div class="phone">
-          <div class="phone-notch"></div>
-          <div class="reel">
-            <div class="reel-top"><span class="avatar"></span>brewandbloom <em>Sponsored</em></div>
-            <div class="reel-big">Free latte<br>this Friday ☕</div>
-            <div class="reel-actions"><span>♥ 2.4k</span><span>💬 318</span><span>↗</span></div>
-            <div class="reel-btn">Claim your coffee</div>
-          </div>
-        </div>
-      </div>
-      <div class="mock mock--email tilt" data-reveal>
-        <div class="mock-label">Welcome email</div>
-        <div class="email-card">
-          <div class="email-bar"><i></i><i></i><i></i></div>
-          <p class="email-from"><b>Brew &amp; Bloom</b> · to you</p>
-          <p class="email-subj">Hey neighbor, your free latte is waiting</p>
-          <div class="email-hero">Fresh start Fridays</div>
-          <span class="email-btn">Show my code</span>
-          <small class="email-foot">You signed up at brewandbloom.com. Unsubscribe anytime.</small>
-        </div>
-      </div>
-      <div class="mock mock--chat tilt" data-reveal>
-        <div class="mock-label">WhatsApp broadcast</div>
-        <div class="chat-card">
-          <div class="chat-head"><span class="avatar"></span><b>Brew &amp; Bloom</b><small>Business account</small></div>
-          <div class="bubble in">Hi Sam! Friday is Fresh Start Friday. Want us to save you a latte? ☕</div>
-          <div class="bubble out">Yes please! 8am?</div>
-          <div class="bubble in">Booked for 8:00. See you then! Reply STOP to opt out.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section why" data-shape="wave">
-  <div class="wrap why-grid">
-    <div class="why-lead" data-reveal>
-      <h2 class="display-l">Why brands pick Zielit</h2>
-      <img class="why-img" src="${img.team.replace('w=1600', 'w=1000')}" alt="Zielit team planning a campaign around a table" loading="lazy">
-    </div>
-    <div class="why-list">
-      ${[
-        ['Every channel under one roof', 'No juggling five vendors. Mailboxes, feeds, inboxes, phones and chats all run from one plan.'],
-        ['Results you can read', 'Monthly reports in plain English: what we spent, what it returned and what we change next.'],
-        ['Compliance built in', 'TCPA, CAN-SPAM, Do Not Call, WhatsApp opt-in and state privacy laws are part of the process, not an afterthought.'],
-        ['You own everything', 'Ad accounts, creative files, lists and data stay in your name. No lock-in.'],
-        ['Senior people on your account', 'The strategist you meet on the first call is the one running your campaigns.'],
-      ]
-        .map(([t, d]) => `<div class="why-item" data-reveal><h3>${t}</h3><p>${d}</p></div>`)
-        .join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section faq-section" data-shape="layers">
-  <div class="wrap faq-grid">
-    <div data-reveal>
-      <h2 class="display-l">Questions, answered</h2>
-      <p class="lede">Something else on your mind? Email <a href="mailto:${site.email}">${site.email}</a> and a strategist will reply within one business day.</p>
-    </div>
-    ${faqList([
-      ['What size businesses do you work with?', 'Local businesses, growing brands and established companies. Many clients start with one channel, such as EDDM or paid ads, and add more as results come in.'],
-      ['Do you only work with Dallas businesses?', 'We are based in Dallas, Texas and work with clients across the United States. EDDM and on-site content shoots are most popular with Dallas–Fort Worth clients.'],
-      ['How is pricing structured?', 'Projects get a fixed quote and ongoing services a flat monthly fee. Ad spend, postage and printing are passed through at cost and shown separately.'],
-      ['Are there long-term contracts?', 'No. Ongoing services run month to month after an initial 90-day period, which gives campaigns enough time to show results.'],
-      ['Why does a marketing agency offer privacy governance?', 'Because modern marketing runs on data and AI. Doing it responsibly protects your customers, keeps you compliant and makes your campaigns more trusted.'],
-    ])}
-  </div>
-</section>
-
-${cta(b)}`;
-  return page({ b, title: '', description: 'Zielit is a Dallas marketing and advertising agency offering EDDM, digital ads, social media, email, phone and WhatsApp marketing, plus AI privacy governance and privacy impact assessments.', body, scene: 'home', bodyClass: 'is-home' });
-}
 
 /* ------------------------------------------------------------ SERVICES */
 export function servicesPage() {
@@ -252,7 +44,7 @@ export function servicesPage() {
   </a>`;
   const body = `
 <section class="page-hero page-hero--scene">
-  <canvas id="scene" class="scene" data-shape="orbit" aria-hidden="true"></canvas>
+  <canvas id="scene" class="scene" data-theme="home" aria-hidden="true"></canvas>
   <div class="wrap page-hero-inner">
     <h1 class="display-xl" data-hero>Everything you need to grow, and nothing that puts trust at risk.</h1>
     <p class="hero-sub" data-hero>Nine services in two practices. Use one, or combine them into a single campaign run by one team.</p>
@@ -272,7 +64,7 @@ ${marquee(['Reach', 'Respond', 'Convert', 'Protect'], 'big-marquee--b')}
   </div>
 </section>
 
-<section class="section section--tint">
+<section class="section t-dark">
   <div class="wrap">
     <div class="svc-group-head" data-reveal>
       <h2 class="display-m">Privacy and AI governance</h2>
@@ -313,7 +105,7 @@ export function servicePage(s) {
   const rel = [...related, cross].slice(0, 3);
   const body = `
 <section class="page-hero page-hero--scene svc-hero" style="--c:${s.color}">
-  <canvas id="scene" class="scene" data-shape="${s.shape}" data-color="${s.color}" aria-hidden="true"></canvas>
+  <canvas id="scene" class="scene" data-theme="${s.slug}" aria-hidden="true"></canvas>
   <div class="wrap page-hero-inner">
     <nav class="crumbs" aria-label="Breadcrumb" data-hero><a href="${b}index.html">Home</a><span>/</span><a href="${b}services.html">Services</a><span>/</span><span aria-current="page">${s.name}</span></nav>
     <p class="svc-pill" data-hero><span class="dot" style="--c:${s.color}"></span>${s.group === 'reach' ? 'Marketing and advertising' : 'Privacy and AI governance'}</p>
@@ -617,7 +409,7 @@ export function termsPage() {
 export function notFound() {
   const body = `
 <section class="page-hero page-hero--scene nf">
-  <canvas id="scene" class="scene" data-shape="sphere" aria-hidden="true"></canvas>
+  <canvas id="scene" class="scene" data-theme="home" aria-hidden="true"></canvas>
   <div class="wrap page-hero-inner">
     <h1 class="display-xl" data-hero>This page missed the mailbox.</h1>
     <p class="hero-sub" data-hero>The link may be old or mistyped. Try one of these instead.</p>

@@ -51,7 +51,10 @@ export function header(b, active = '') {
           </div>
         </div>
       </div>
-      <a href="${b}index.html#work" class="nav-link">How we work</a>
+      <a href="${b}work.html" class="nav-link ${active === 'work' ? 'is-active' : ''}">Work</a>
+      <a href="${b}process.html" class="nav-link ${active === 'process' ? 'is-active' : ''}">Process</a>
+      <a href="${b}about.html" class="nav-link ${active === 'about' ? 'is-active' : ''}">About</a>
+      <a href="${b}faq.html" class="nav-link ${active === 'faq' ? 'is-active' : ''}">FAQ</a>
       <a href="${b}contact.html" class="nav-link ${active === 'contact' ? 'is-active' : ''}">Contact</a>
     </nav>
     <a class="btn btn--primary btn--sm header-cta" href="${b}quote.html">Get a quote</a>
@@ -64,6 +67,10 @@ export function header(b, active = '') {
       <div class="mobile-sub">
         ${[...reach, ...govern].map((s) => `<a href="${b}services/${s.slug}.html"><span class="dot" style="--c:${s.color}"></span>${s.name}</a>`).join('')}
       </div>
+      <a href="${b}work.html">Work</a>
+      <a href="${b}process.html">Process</a>
+      <a href="${b}about.html">About</a>
+      <a href="${b}faq.html">FAQ</a>
       <a href="${b}contact.html">Contact</a>
       <a class="btn btn--primary" href="${b}quote.html">Get a quote</a>
     </div>
@@ -74,7 +81,7 @@ export function header(b, active = '') {
 export function footer(b) {
   const year = new Date().getFullYear();
   return `
-<footer class="site-footer">
+<footer class="site-footer t-dark">
   <div class="footer-marquee" aria-hidden="true"><div class="marquee-track">${'<span>Let’s make some noise</span><span class="star">✦</span>'.repeat(6)}</div></div>
   <div class="wrap footer-grid">
     <div class="footer-brand">
@@ -91,10 +98,15 @@ export function footer(b) {
     <div>
       <p class="footer-title">Governance</p>
       ${govern.map((s) => `<a href="${b}services/${s.slug}.html">${s.name}</a>`).join('')}
-      <p class="footer-title footer-title--gap">Company</p>
-      <a href="${b}services.html">All services</a>
-      <a href="${b}quote.html">Request a quote</a>
+    </div>
+    <div>
+      <p class="footer-title">Company</p>
+      <a href="${b}about.html">About</a>
+      <a href="${b}work.html">Work</a>
+      <a href="${b}process.html">Process</a>
+      <a href="${b}faq.html">FAQ</a>
       <a href="${b}contact.html">Contact</a>
+      <a href="${b}quote.html">Request a quote</a>
     </div>
   </div>
   <div class="wrap footer-base">
@@ -113,7 +125,7 @@ export function page({ b = '', title, description, body, active = '', scene = ''
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${fullTitle}</title>
 <meta name="description" content="${description}">
-<meta name="theme-color" content="#070A1F">
+<meta name="theme-color" content="#F7F5FF">
 <meta name="robots" content="${site.noindex ? 'noindex' : 'index, follow, max-image-preview:large'}">
 <meta property="og:title" content="${fullTitle}">
 <meta property="og:description" content="${description}">
@@ -127,7 +139,7 @@ export function page({ b = '', title, description, body, active = '', scene = ''
 ${scene ? `<script type="importmap">{"imports":{"three":"${b || './'}assets/vendor/three.module.min.js"}}</script>` : ''}
 </head>
 <body class="${bodyClass}" ${scene ? `data-scene="${scene}"` : ''}>
-<div class="grain" aria-hidden="true"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 ${header(b, active)}
 <main id="main">
 ${body}

@@ -1,10 +1,10 @@
 # Zielit.com website
 
-Multipage marketing site for **Zielit LLC** (Dallas, Texas): advertising, digital ads, EDDM, social media,
+Multipage marketing site (20 pages) for **Zielit LLC** (Dallas, Texas): advertising, digital ads, EDDM, social media,
 email, phone and WhatsApp marketing, AI privacy governance and privacy impact assessments.
 
 - Static HTML/CSS/JS — no server and no `npm install` needed. `node build.js` writes the site to **`dist/`**.
-- 3D particle scenes: Three.js · scroll animation: GSAP ScrollTrigger · smooth scroll: Lenis (all vendored, no CDN).
+- Living-feed 3D background (floating marketing cards and emoji reactions): Three.js · scroll animation: GSAP ScrollTrigger · smooth scroll: Lenis (all vendored, no CDN).
 - Photography hot-linked from Unsplash (Unsplash License).
 
 ## Edit and build
@@ -21,11 +21,12 @@ Libraries are vendored in `assets/vendor/`. To update them: `npm install`, bump 
 | Email, phone, address, legal name, form key, preview mode (`noindex`), footer credit | `src/site.config.mjs` |
 | Photos | `img` map in `src/site.config.mjs` |
 | Service copy, FAQs, 3D shape and color | `src/services.mjs` |
-| Page layouts and copy | `src/pages.mjs` |
+| Home, Work, Process, About, FAQ pages | `src/pages-new.mjs` |
+| Services, service pages, quote, contact, legal | `src/pages.mjs` |
 | Header, footer, `<head>` | `src/layout.mjs` |
 | Styles | `assets/css/style.css` |
 | Interactions, forms | `assets/js/main.js` |
-| 3D particle scene | `assets/js/scene.js` |
+| 3D floating cards per page | `assets/js/scene.js` (`SETS`) |
 
 ## Contact and quote forms
 
