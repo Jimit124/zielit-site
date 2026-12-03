@@ -1,56 +1,40 @@
 {
-  "_note": "SAMPLE CLIENT. Replace every value with the real client's info from their intake form. Sample reviews below are placeholders - never publish reviews the client didn't actually receive.",
+  "_note": "Prefilled automatically from the intake form. Review everything before sending the preview. Never add reviews the client didn't receive.",
   "business": {
-    "name": "Lone Star Plumbing Co.",
-    "tagline": "Fast, honest plumbing for Dallas homes and businesses",
-    "description": "Family-owned plumbing company serving Dallas and nearby cities since 2012. Licensed, insured, and upfront about pricing.",
-    "phone": "(214) 555-0100",
-    "email": "hello@lonestarplumbing.example",
+    "name": "Zielit",
+    "tagline": "Our services you can count on",
+    "description": "Zielit serves local customers with our services.",
+    "phone": "5082087270",
+    "email": "info@zielit.com",
     "address": {
       "street": "",
-      "city": "Dallas",
+      "city": "",
       "state": "TX",
-      "zip": "75201"
+      "zip": ""
     },
     "showAddress": false,
-    "hours": [
-      {
-        "days": "Mon - Fri",
-        "time": "7:00 AM - 6:00 PM"
-      },
-      {
-        "days": "Saturday",
-        "time": "8:00 AM - 2:00 PM"
-      },
-      {
-        "days": "Sunday",
-        "time": "Emergency calls only"
-      }
-    ],
-    "yearFounded": 2012,
+    "hours": [],
     "badges": [
-      "Licensed & insured",
       "Free estimates",
-      "Same-day service",
-      "Upfront pricing"
+      "Locally owned"
     ],
     "social": {
-      "google": "https://g.page/your-business",
+      "google": "",
       "facebook": "",
       "instagram": "",
       "yelp": ""
     }
   },
   "site": {
-    "domain": "https://www.lonestarplumbing.example",
-    "primaryCta": "call",
-    "ctaText": "Get a free quote",
+    "domain": "",
+    "primaryCta": "quote",
+    "ctaText": "Get in touch",
     "logo": "",
     "heroImage": "",
     "theme": {
-      "primary": "#123C69",
-      "accent": "#FFB703",
-      "dark": "#0B1F33",
+      "primary": "#3B1F87",
+      "accent": "#00C2D1",
+      "dark": "#0B0920",
       "light": "#F5F8FB",
       "font": "Outfit"
     },
@@ -58,89 +42,25 @@
   },
   "services": [
     {
-      "name": "Leak Repair",
-      "slug": "leak-repair",
-      "short": "Find and fix leaks fast, before they cause damage.",
-      "details": "We locate hidden leaks in walls, slabs and ceilings with modern detection tools, then repair them with minimal disruption. Most repairs are done the same day.",
-      "price": "From $129"
-    },
-    {
-      "name": "Drain Cleaning",
-      "slug": "drain-cleaning",
-      "short": "Clogged sinks, tubs, toilets and main lines cleared.",
-      "details": "From slow kitchen sinks to full main-line backups, we clear clogs with professional snaking and hydro-jetting, and camera-inspect lines when needed.",
-      "price": "From $99"
-    },
-    {
-      "name": "Water Heaters",
-      "slug": "water-heaters",
-      "short": "Repair and replacement for tank and tankless heaters.",
-      "details": "No hot water? We repair and install gas, electric and tankless water heaters from all major brands, and haul away the old unit.",
-      "price": "Free estimate"
-    },
-    {
-      "name": "Fixture Installation",
-      "slug": "fixture-installation",
-      "short": "Faucets, toilets, disposals and more installed right.",
-      "details": "We install and replace faucets, toilets, showers, garbage disposals and more, with clean work and no leaks left behind.",
-      "price": "From $149"
+      "name": "Our services",
+      "slug": "our-services",
+      "short": "Tell us what you need and we'll take care of it.",
+      "details": "Tell us what you need and we'll take care of it.",
+      "price": ""
     }
   ],
   "about": {
-    "heading": "Local plumbers who show up on time",
-    "text": "Lone Star Plumbing Co. is a family-owned business founded in Dallas in 2012. We treat every home like our own, explain the problem before we fix it, and give you a price before any work starts.",
+    "heading": "About Zielit",
+    "text": "Zielit is a local business. We treat every customer like a neighbor and stand behind our work.",
     "image": ""
   },
-  "serviceAreas": [
-    "Dallas",
-    "Irving",
-    "Garland",
-    "Mesquite",
-    "Richardson",
-    "Plano",
-    "Carrollton",
-    "Grand Prairie"
-  ],
-  "reviews": [
-    {
-      "name": "Sample Customer",
-      "text": "Sample review - replace with a real review from the client's Google profile.",
-      "rating": 5
-    },
-    {
-      "name": "Sample Customer",
-      "text": "Sample review - replace with a real review from the client's Google profile.",
-      "rating": 5
-    },
-    {
-      "name": "Sample Customer",
-      "text": "Sample review - replace with a real review from the client's Google profile.",
-      "rating": 5
-    }
-  ],
-  "reviewSummary": {
-    "rating": 4.9,
-    "count": 120,
-    "source": "Google"
-  },
+  "serviceAreas": [],
+  "reviews": [],
   "gallery": [],
-  "faq": [
-    {
-      "q": "Do you offer free estimates?",
-      "a": "Yes. We give you a clear price before any work begins."
-    },
-    {
-      "q": "Are you licensed and insured?",
-      "a": "Yes, we are fully licensed and insured in Texas."
-    },
-    {
-      "q": "Do you offer emergency service?",
-      "a": "Yes. Call us any time for emergencies like burst pipes or major leaks."
-    }
-  ],
+  "faq": [],
   "contactForm": {
     "web3formsKey": "",
-    "portalKey": "",
+    "portalKey": "c67995a9608fb2c32d",
     "fields": [
       "name",
       "phone",
@@ -163,5 +83,9 @@
     "text": "Website by DataSpark Tech LLC",
     "url": "https://websites.datasparktech.com"
   },
-  "seo": {}
+  "seo": {
+    "businessType": "LocalBusiness"
+  },
+  "demo": false,
+  "noindex": true
 }
