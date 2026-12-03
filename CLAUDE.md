@@ -1,12 +1,12 @@
-# Instructions for Claude: DataSpark client site
+# Instructions for Claude: Zielit.com
 
-This repo is a DataSpark Tech LLC client website. All content lives in `site.config.json`; `build.js` generates `dist/`.
+Custom multipage site for Zielit LLC (a DataSpark Tech LLC client). It replaced the standard client template.
+`node build.js` generates `dist/`; hosting runs the same command.
 
-When customizing for a client:
-- For layout changes, prefer the `custom` block in `site.config.json` (see README) over editing `build.js`.
-- Edit `site.config.json` only, unless the request needs a layout or feature change. Change `build.js` only for that.
-- Use only facts the client provided. Never invent reviews, ratings, licenses, years in business, or prices. If something is missing, leave it empty and list it for the developer.
-- Keep `slug` values lowercase-with-dashes and unique.
-- Write service descriptions in plain, specific language with the city name included, for local SEO.
-- After editing, run `node build.js` and fix any warnings.
-- Pro features (`pro.paymentLink`, `pro.bookingLink`) only for clients on the $59/mo Pro plan.
+- Business details, photos, form key, `noindex` and footer credit: `src/site.config.mjs`.
+- Service content, FAQs and each page's 3D particle shape and color: `src/services.mjs`.
+- Page markup and copy: `src/pages.mjs`. Header, footer and `<head>`: `src/layout.mjs`.
+- Styles: `assets/css/style.css`. Interactions and forms: `assets/js/main.js`. 3D scene: `assets/js/scene.js`.
+- Use only facts the client provided. Never invent reviews, ratings, client logos, results or prices.
+- Legal pages are drafts written for Texas; changes to them should be reviewed by the client's attorney.
+- After editing, run `node build.js` and check the pages in a browser at desktop and phone widths.
